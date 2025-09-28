@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Declares this file as a Maven POM (Project Object Model) with UTF-8 encoding -->
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- Defines the Maven project namespace and XML schema -->
+
+    <modelVersion>4.0.0</modelVersion>
+    <!-- Specifies the POM model version (standard for Maven 2/3) -->
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.6</version>
+		<relativePath /> <!-- Uses Spring Boot parent POM; no local path needed -->
+    </parent>
+
+    <!-- Project coordinates -->
+    <groupId>com.paritech.hotel</groupId> <!-- The package/group for the project -->
+    <artifactId>Hotel_Reservation_System_Project</artifactId> <!-- Project artifact name -->
+    <version>0.0.1-SNAPSHOT</version> <!-- Snapshot version during development -->
+    <name>Hotel_Reservation_System_Project</name>
+    <description>
+        A Hotel Reservation System is a software application that enables customers to book rooms online
+        and helps hotels manage reservations, availability, and guest information efficiently.
+    </description>
+	<url /> <!-- Optional project URL -->
+
+    <!-- License information (currently empty) -->
+    <licenses>
+		<license />
+    </licenses>
+
+    <!-- Developer information (currently empty) -->
+    <developers>
+		<developer />
+    </developers>
+
+    <!-- Source control management (currently empty placeholders) -->
+    <scm>
+		<connection />
+		<developerConnection />
+		<tag />
+		<url />
+    </scm>
+
+    <!-- Project properties -->
+    <properties>
+        <java.version>17</java.version> <!-- Sets Java version for compilation -->
+    </properties>
+
+    <!-- Dependencies required by the project -->
+    <dependencies>
+
+        <!-- Spring Data JPA for database operations -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- Spring Security for authentication and authorization -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+        <!-- Thymeleaf template engine for server-side rendering -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
+
+        <!-- Spring Web starter for building REST APIs and web apps -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Thymeleaf extras for Spring Security integration -->
+        <dependency>
+            <groupId>org.thymeleaf.extras</groupId>
+            <artifactId>thymeleaf-extras-springsecurity6</artifactId>
+        </dependency>
+
+        <!-- Spring Boot DevTools for hot reload and easier development -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope> <!-- Only available at runtime, not packaged -->
+            <optional>true</optional>
+        </dependency>
+
+        <!-- MySQL JDBC driver for connecting to the database -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope> <!-- Only needed at runtime -->
+        </dependency>
+
+        <!-- Spring Boot testing starter for unit and integration tests -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Spring Security testing helpers -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <!-- Build plugins -->
+    <build>
+        <plugins>
+            <!-- Spring Boot Maven plugin enables packaging as executable JAR/WAR -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

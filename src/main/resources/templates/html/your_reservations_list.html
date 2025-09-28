@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <!-- Meta charset and viewport for responsive design -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Page title -->
+  <title>YOUR RESERVATIONS</title>
+  
+  <!-- Linking CSS using Thymeleaf syntax -->
+  <link th:href="@{/css/your_reservations_list.css}" rel="stylesheet">
+  
+  <!-- Linking JS file using Thymeleaf syntax and deferring execution -->
+  <script th:src="@{/js/your_reservations_list.js}" defer></script>
+</head>
+<body>
+
+  <!-- Header section with background image -->
+  <header id="header" th:style="'background-image:url(' + @{/images/HEADER/proceed.jpg} + ');'">
+    <div class="header-content">
+      <!-- Logo image -->
+      <img th:src="@{/images/HEADER/white-logo.png}" alt="Logo" class="logo">
+      
+      <!-- Navigation menu -->
+      <nav class="nav-menu">
+		<a href="#header">YOUR RESERVATIONS</a>
+		<a href="#reservations_list">RESERVATIONS LIST</a>
+		<a href="#footer">ABOUT ME</a>
+      </nav>
+    </div>
+    
+    <!-- Hero section inside header -->
+    <div class="hero">
+      <h1>YOUR RESERVATIONS</h1>
+      
+      <!-- Action buttons: New Reservation and Back Home -->
+      <div class="hero-buttons">
+        <a th:href="@{/new_reservation_form}" class="btn">New Reservation</a>
+        <a th:href="@{/home}" class="btn">Back Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Reservation List Section -->
+  <section id="reservations_list">
+    <h2>USER RESERVATIONS</h2>
+    
+    <!-- Table to display reservations -->
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Room Type</th>
+          <th>Stay Days</th>
+          <th>Rooms</th>
+          <th>Adults</th>
+          <th>Children</th>
+          <th>Buffet</th>
+          <th>Arrival Date</th>
+          <th>Total Price</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+	  <tbody>
+	    <!-- Loop through reservations using Thymeleaf -->
+	    <tr th:each="res : ${reservations}">
+	      <td th:text="${res.reservationId}"></td>
+	      <td th:text="${res.reservationRoom}"></td>
+	      <td th:text="${res.reservationStayDays}"></td>
+	      <td th:text="${res.reservationNumOfRooms}"></td>
+	      <td th:text="${res.reservationNumOfPerson}"></td>
+	      <td th:text="${res.reservationNumOfChildren}"></td>
+	      <td th:text="${res.reservationOpenBuffet}"></td>
+	      <!-- Format date using Thymeleaf #temporals utility -->
+	      <td th:text="${#temporals.format(res.reservationFromDate, 'yyyy-MM-dd')}"></td>
+	      <td th:text="${res.reservationPrice}"></td>
+	      <td>
+	        <!-- Edit button with dynamic link -->
+	        <a class="btn update" th:href="@{'/reservations/' + ${res.reservationId} + '/edit'}">Edit</a>
+	        <!-- Delete button with data-id attribute for JS handling -->
+	        <button class="btn delete" th:attr="data-id=${res.reservationId}">Delete</button>
+	      </td>
+	    </tr>
+	  </tbody>
+    </table>
+  </section>
+
+  <!-- Footer Section -->
+  <footer id="footer">
+    <div class="footer-container">
+      
+      <!-- About Me Section -->
+      <div class="footer-about">
+        <img th:src="@{/images/FOOTER/Me.png}" alt="Me" class="me">
+        <h3> ABOUT ME </h3>
+        <p><b>Pravinraj M V</b></p>
+        <p>Web Developer</p>
+      </div>
+      
+      <!-- Social Links Section -->
+      <div class="footer-links">
+        <h3> SOCIAL LINKS </h3>
+        <a href="#"><img th:src="@{/images/FOOTER/github.png}" alt="GitHub"> GitHub</a><br>
+        <a href="#"><img th:src="@{/images/FOOTER/linkedIn.png}" alt="LinkedIn"> LinkedIn</a><br>
+        <a href="#"><img th:src="@{/images/FOOTER/facebook.png}" alt="Facebook"> Facebook</a><br>
+        <a href="#"><img th:src="@{/images/FOOTER/whatsApp.png}" alt="WhatsApp"> WhatsApp</a>
+      </div>
+      
+      <!-- Contact Information Section -->
+      <div class="footer-contact">
+        <h3> Contacts </h3>
+        <p><img th:src="@{/images/FOOTER/location.png}" alt="Location"> Hosur, Tamil Nadu, India</p>
+        <p><img th:src="@{/images/FOOTER/smartphone.png}" alt="Phone"> +91 8778184631</p>
+        <p><img th:src="@{/images/FOOTER/mail.png}" alt="Email"> pravinraj.mv24@gmail.com</p>
+        <p><img th:src="@{/images/FOOTER/instagram.png}" alt="Instagram"> pravinraj.mv</p>
+      </div>
+    </div>
+    
+    <!-- Footer Bottom Text -->
+    <div class="footer-bottom">
+      <p>Copyright © 2025 All rights reserved |
+        Developed By: <b>Pravinraj Venkatraman</b> |
+        Hotel Reservation | Mr. Pravinraj
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"> <!-- Root HTML element with Thymeleaf namespace -->
+
+<head>
+  <meta charset="UTF-8"> <!-- Character encoding -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive design for mobile -->
+  <title> HOME PAGE </title> <!-- Page title displayed in browser tab -->
+  <link th:href="@{/css/home.css}" rel="stylesheet"> <!-- Link to external CSS using Thymeleaf -->
+</head>
+
+<body>
+
+  <!-- Header Section -->
+  <header id="header" th:style="'background-image:url(' + @{/images/HEADER/home_wallpaper.jpg} + ');'">
+    <!-- Hero header with background image set via Thymeleaf -->
+    
+    <div class="navbar"> <!-- Navigation bar container -->
+      <img th:src="@{/images/HEADER/white-logo.png}" alt="Logo" class="logo"> <!-- Logo image -->
+      <nav>
+        <ul>
+          <!-- Navigation links anchored to page sections -->
+          <li><a href="#header">HOME</a></li>
+          <li><a href="#rooms">ROOMS</a></li>
+          <li><a href="#service">SERVICES</a></li>
+          <li><a href="#reviews">REVIEWS</a></li>
+          <li><a href="#footer">ABOUT ME</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Hero content inside header -->
+    <div class="hero-content hero">
+      <h1> HOTEL RESERVATION </h1> <!-- Main heading -->
+      <p> Book Online Now! </p> <!-- Subheading -->
+
+      <div class="buttons"> <!-- Call-to-action buttons -->
+        <a th:href="@{/new_reservation_form}" class="btn"> NEW RESERVATION </a>
+        <a th:href="@{/your_reservations}" class="btn"> YOUR RESERVATIONS </a>
+        <a th:href="@{/logout}" class="btn"> SIGN OUT </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Rooms Section -->
+  <section id="rooms">
+    <h2> HOTEL ROOMS AND SUITES </h2>
+    <div class="room-container"> <!-- Container for room cards -->
+      <!-- Individual room card -->
+      <div class="room">
+        <h3> SINGLE ROOM </h3>
+        <img th:src="@{/images/ROOMS/single.jpg}" alt="Single Room"> <!-- Room image -->
+      </div>
+      <div class="room">
+        <h3> DOUBLE ROOM </h3>
+        <img th:src="@{/images/ROOMS/double.jpg}" alt="Double Room">
+      </div>
+      <div class="room">
+        <h3> FAMILY ROOM </h3>
+        <img th:src="@{/images/ROOMS/family.jpg}" alt="Family Room">
+      </div>
+      <div class="room">
+        <h3> HONEYMOON SUITE </h3>
+        <img th:src="@{/images/ROOMS/suite.jpg}" alt="Honeymoon Suite">
+      </div>
+    </div>
+  </section>
+  
+  <!-- Service Section -->
+  <section id="service" th:style="'background-image:url(' + @{/images/OI/Menu.jpg} + ');'">
+    <h2> OUR FACILITIES AND SERVICES </h2>
+    <div class="service-container"> <!-- Container for service cards -->
+      <div class="service">
+        <img th:src="@{/images/SERVICE/bell.png}" alt="Room Service"> <!-- Icon for service -->
+        <h3> Room Service </h3>
+        <p> Enjoy your stay with excellent and timely room service </p>
+      </div>
+      <div class="service">
+        <img th:src="@{/images/SERVICE/coffee.png}" alt="Breakfast">
+        <h3> Free Breakfast </h3>
+        <p> Start your day with a complimentary breakfast every morning </p>
+      </div>
+      <div class="service">
+        <img th:src="@{/images/SERVICE/car-front.png}" alt="Parking">
+        <h3> Free Parking </h3>
+        <p> Park your vehicle free of charge with no hidden costs </p>
+      </div>
+      <div class="service">
+        <img th:src="@{/images/SERVICE/leaf.png}" alt="Spa">
+        <h3> Free Spa </h3>
+        <p> Relax and rejuvenate daily with our in-house spa service </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section id="reviews">
+    <h2> HOTEL REVIEW </h2>
+    <div class="review-carousel"> <!-- Carousel container for customer reviews -->
+      <button id="prevReview" class="prev"> &#10094; </button> <!-- Previous button -->
+      <div class="review-track"> <!-- Track for sliding reviews -->
+        <img th:src="@{/images/REVIEW/one.jpg}" alt="review 1">
+        <img th:src="@{/images/REVIEW/two.jpg}" alt="review 2">
+        <img th:src="@{/images/REVIEW/three.jpg}" alt="review 3">
+        <img th:src="@{/images/REVIEW/four.jpg}" alt="review 4">
+        <img th:src="@{/images/REVIEW/five.jpg}" alt="review 5">
+        <img th:src="@{/images/REVIEW/six.jpg}" alt="review 6">
+        <img th:src="@{/images/REVIEW/seven.jpg}" alt="review 7">
+      </div>
+      <button id="nextReview" class="next"> &#10095; </button> <!-- Next button -->
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer id="footer">
+    <div class="footer-container">
+      <!-- Left: About Me -->
+      <div class="footer-about">
+        <img th:src="@{/images/FOOTER/Me.png}" alt="Me" class="me">
+        <h3> ABOUT ME </h3>
+        <p><b> Pravinraj M V </b></p>
+        <p> Web Developer </p>
+      </div>
+      <!-- Center: Social Links -->
+      <div class="footer-links">
+        <h3> SOCIAL LINKS </h3>
+        <a href="#"><img th:src="@{/images/FOOTER/github.png}" alt="GitHub"> GitHub </a><br>
+        <a href="#"><img th:src="@{/images/FOOTER/linkedIn.png}" alt="LinkedIn"> LinkedIn </a><br>
+        <a href="#"><img th:src="@{/images/FOOTER/facebook.png}" alt="Facebook"> Facebook </a><br>
+        <a href="#"><img th:src="@{/images/FOOTER/whatsApp.png}" alt="WhatsApp"> WhatsApp </a>
+      </div>
+      <!-- Right: Contact Info -->
+      <div class="footer-contact">
+        <h3> Contacts </h3>
+        <p><img th:src="@{/images/FOOTER/location.png}" alt="Location"> Hosur, Tamil Nadu, India </p>
+        <p><img th:src="@{/images/FOOTER/smartphone.png}" alt="Phone"> +91 8778184631 </p>
+        <p><img th:src="@{/images/FOOTER/mail.png}" alt="Email"> pravinraj.mv24@gmail.com </p>
+        <p><img th:src="@{/images/FOOTER/instagram.png}" alt="Instagram"> pravinraj.mv </p>
+      </div>
+    </div>
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>
+        Copyright © 2025 All rights reserved |
+        Developed By: <b>Pravinraj Venkatraman</b> |
+        Hotel Reservation | Mr. Pravinraj
+      </p>
+    </div>
+  </footer>
+
+  <!-- JS File -->
+  <script th:src="@{/js/home.js}"></script> <!-- External JS script -->
+</body>
+</html>

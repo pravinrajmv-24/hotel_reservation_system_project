@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Root HTML element with Thymeleaf namespace for template processing -->
+
+<head>
+    <!-- Metadata & resources -->
+    <meta charset="UTF-8"> <!-- Character encoding -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive design -->
+    <title>NEW RESERVATION</title> <!-- Page title -->
+    
+    <!-- Link to external CSS file using Thymeleaf syntax -->
+    <link th:href="@{/css/new_reservation_form.css}" rel="stylesheet">
+    
+    <!-- Link to external JS file (deferred for page load performance) -->
+    <script th:src="@{/js/new_reservation_form.js}" defer></script>
+</head>
+
+<body>
+    <!-- HEADER SECTION -->
+	<header class="hero">
+		<div class="overlay"></div> <!-- Optional overlay for styling / background effect -->
+		<img th:src="@{/images/HEADER/white-logo.png}" class="logo" alt="Logo"> <!-- Company/website logo -->
+		
+		<!-- Navigation links -->
+		<nav>
+			<a href="#">RESERVATIONS</a>
+	        <a href="#booking">BOOKING</a>
+	        <a href="#footer">ABOUT ME</a>
+		</nav>
+		
+		<h1>RESERVATIONS</h1> <!-- Main page heading -->
+
+		<!-- Header buttons for navigation -->
+		<div class="buttons">
+			<a th:href="@{/your_reservations}">YOUR RESERVATIONS</a> <!-- Redirects to user's reservation list -->
+	        <a th:href="@{/home}">BACK HOME</a> <!-- Redirects to home page -->
+	    </div>
+	</header>
+
+    <!-- MAIN BOOKING FORM SECTION -->
+	<main id="booking">
+	    <h2>HOTEL BOOKING</h2> <!-- Section heading -->
+	    <div class="underline"></div> <!-- Decorative underline -->
+
+		<!-- Reservation form posting to /api/reservations -->
+		<form th:action="@{/api/reservations}" method="post" id="reservationForm">
+		    <h3>BOOKING FORM</h3>
+
+		    <!-- Room/Suite selection with data-price attributes for JS calculation -->
+		    <label>Room/Suite Type</label>
+		    <select name="reservationRoom" id="roomType" required>
+		        <option value="Standard-Single" data-price="50">Standard - Single</option>
+		        <option value="Standard-Double" data-price="80">Standard - Double</option>
+		        <option value="Standard-Family" data-price="100">Standard - Family</option>
+		        <option value="Deluxe-Single" data-price="120">Deluxe - Single</option>
+		        <option value="Deluxe-Double" data-price="150">Deluxe - Double</option>
+		        <option value="Deluxe-Family" data-price="200">Deluxe - Family</option>
+		        <option value="Suite-Honeymoon" data-price="300">Suite - Honeymoon</option>
+		        <option value="Suite-Honeymoon Deluxe" data-price="400">Suite - Honeymoon Deluxe</option>
+		    </select><br>
+
+		    <!-- Input for number of days staying -->
+		    <label>Period of Stay (days)</label>
+		    <input type="number" name="reservationStayDays" id="stayDays" min="0" value="0" required><br>
+
+		    <!-- Input for number of rooms -->
+		    <label>Number of Rooms</label>
+		    <input type="number" name="reservationNumOfRooms" id="numRooms" min="0" value="0" required><br>
+
+		    <!-- Input for number of adults -->
+		    <label>Number of Adults</label>
+		    <input type="number" name="reservationNumOfPerson" id="numAdults" min="0" value="0" required><br>
+
+		    <!-- Input for number of children -->
+		    <label>Number of Children</label>
+		    <input type="number" name="reservationNumOfChildren" id="numChildren" min="0" value="0" required><br>
+
+		    <!-- Restaurant buffet selection -->
+		    <label>Restaurant Open Buffet</label>
+		    <select name="reservationOpenBuffet" id="buffet">
+		        <option value="Yes" data-price="20">Yes</option>
+		        <option value="No" data-price="0">No</option>
+		    </select><br>
+
+		    <!-- Arrival date input -->
+		    <label>Arrival Date</label>
+		    <input type="date" name="reservationFromDate" required><br>
+
+		    <!-- Display total price calculated via JS -->
+		    <div class="total">TOTAL: $<span id="totalPrice">0</span></div><br>
+
+		    <!-- Hidden input to submit final calculated price -->
+		    <input type="hidden" name="reservationPrice" id="hiddenPrice" value="0">
+
+		    <!-- Submit button for form -->
+		    <button type="submit">Submit</button>
+		</form>
+	</main>
+
+	<!-- FOOTER SECTION -->
+	<footer id="footer">
+	    <div class="footer-container">
+	      <!-- About Me section -->
+	      <div class="footer-about">
+	        <img th:src="@{/images/FOOTER/Me.png}" alt="Me" class="me"> <!-- Personal image -->
+	        <h3> ABOUT ME </h3>
+	        <p><b> Pravinraj M V </b></p>
+	        <p> Web Developer </p>
+	      </div>
+
+	      <!-- Social links section -->
+	      <div class="footer-links">
+	        <h3> SOCIAL LINKS </h3>
+	        <a href="#"><img th:src="@{/images/FOOTER/github.png}" alt="GitHub"> GitHub </a><br>
+	        <a href="#"><img th:src="@{/images/FOOTER/linkedIn.png}" alt="LinkedIn"> LinkedIn </a><br>
+	        <a href="#"><img th:src="@{/images/FOOTER/facebook.png}" alt="Facebook"> Facebook </a><br>
+	        <a href="#"><img th:src="@{/images/FOOTER/whatsApp.png}" alt="WhatsApp"> WhatsApp </a>
+	      </div>
+
+	      <!-- Contact information section -->
+	      <div class="footer-contact">
+	        <h3> Contacts </h3>
+	        <p><img th:src="@{/images/FOOTER/location.png}" alt="Location"> Hosur, Tamil Nadu, India </p>
+	        <p><img th:src="@{/images/FOOTER/smartphone.png}" alt="Phone"> +91 8778184631 </p>
+	        <p><img th:src="@{/images/FOOTER/mail.png}" alt="Email"> pravinraj.mv24@gmail.com </p>
+	        <p><img th:src="@{/images/FOOTER/instagram.png}" alt="Instagram"> pravinraj.mv </p>
+	      </div>
+	    </div>
+
+	    <!-- Footer bottom copyright -->
+	    <div class="footer-bottom">
+	      <p>
+	        Copyright © 2025 All rights reserved |
+	        Developed By: <b>Pravinraj Venkatraman</b> |
+	        Hotel Reservation | Mr. Pravinraj
+	      </p>
+	    </div>
+	</footer>
+</body>
+</html>

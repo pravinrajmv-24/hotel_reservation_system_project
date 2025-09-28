@@ -1,0 +1,178 @@
+/* General */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f8f8f8;
+  color: #333;
+}
+
+/* Header */
+header {
+  background-size: cover;
+  background-position: center;
+  color: white;
+  text-align: center;
+  position: relative;
+  height: 300px; 
+}
+
+/* Fixed navigation */
+.header-content {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.6); 
+  z-index: 1000;
+}
+
+.logo {
+  height: 50px;
+}
+
+.nav-menu a {
+  margin: 0 15px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+  color: #ffcc00;
+}
+
+/* Hero section (below fixed navbar) */
+.hero {
+  padding-top: 180px; 
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin: 20px 0;
+}
+
+.hero-buttons {
+  margin-top: 20px;
+}
+
+.hero-buttons .btn {
+  margin: 0 10px;
+  padding: 10px 20px;
+  background: #ff9900;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.hero-buttons .btn:hover {
+  background: #cc7a00;
+}
+
+/* Reservation List */
+#reservation_list {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+#reservation_list h2 {
+	margin-bottom: 20px;
+	border-bottom: 2px solid #ff9900;
+	display: inline-block;
+	padding-bottom: 5px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 40px;
+  background: white;
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+}
+
+table th {
+  background: #ff9900;
+  color: white;
+}
+
+.btn {
+  padding: 6px 12px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.btn.update {
+  background: #007bff;
+  color: white;
+}
+
+.btn.delete {
+  background: #dc3545;
+  color: white;
+  margin-left: 5px;
+}
+
+/* Footer */
+footer {
+  background: #222;
+  color: #fff;
+  padding: 30px;
+  text-align: center;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.footer-about,
+.footer-links,
+.footer-contact {
+  margin: 10px;
+}
+
+.footer-about .me {
+  width: 100px;
+  border-radius: 30%;
+}
+
+.footer-links a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  margin: 5px 0;
+}
+
+.footer-links a img {
+  width: 20px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.footer-contact p img {
+  width: 20px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.footer-bottom {
+  margin-top: 20px;
+  border-top: 1px solid #444;
+  padding-top: 10px;
+}
